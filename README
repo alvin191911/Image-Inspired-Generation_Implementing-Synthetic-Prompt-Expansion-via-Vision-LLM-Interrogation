@@ -1,0 +1,31 @@
+Image-Inspired Generation: Implementing Synthetic Prompt Expansion via Vision-LLM Interrogation
+
+This is the assessment from Rapid Application Development using Large Language Models, DLI, NVIDIA
+
+This project will provide a technical deep dive into the pipeline architecture, demonstrating how you bridge the gap between a reference image and a high-fidelity diffusion output.
+
+System Architecture & Workflow
+The core challenge of this project is transforming a "loose" human directive and a reference image into a mathematically rich, keyword-dense prompt that a diffusion model can interpret with high fidelity.
+The 4-Stage Pipeline
+The implementation is broken down into four distinct phases, moving from raw visual data to optimized generative instructions:
+1. Visual Interrogation (Image-to-Text)
+The process begins by feeding a reference image into a Vision-Language Model (VLM). Instead of a simple caption, the system performs "interrogation" to extract:
+•	Compositional Anchors: Where objects are placed in the frame.
+•	Style Priors: Lighting, texture, medium (e.g., oil painting, 35mm film), and color palettes.
+•	Semantic Content: Identifying specific entities and their relationships.
+2. Natural Language Integration
+The user’s "regular human prompt" is combined with the visual interrogation data. This ensures the final output is "inspired by" the source image but adheres to the user's specific modifications or new directives.
+3. Synthetic Prompt Expansion (The "Mapping" Layer)
+This is the technical heart of the project. Using an LLM (such as GPT-4 or Llama 3), the system maps the combined data into the "Diffusion Input Prompt" space.
+5.	Expansion: Translating vague terms into keyword-rich descriptors (e.g., "cool lighting" becomes "cinematic teal and orange rim lighting, volumetric fog, 8k resolution").
+6.	Constraint Adherence: Ensuring the prompt follows the specific syntax requirements of the target diffusion model (e.g., Stable Diffusion or Midjourney).
+4. Integrated Generation (Final Assessment Target)
+Task 4 serves as the orchestrator. It wraps the previous three building blocks into a single LangChain Expression Language (LCEL) chain. When invoked, it:
+•	Receives an Image URL/Base64 and a text string.
+•	Triggers the VLM and LLM in sequence.
+•	Returns the optimized synthetic prompt ready for an image-generation endpoint.
+
+Technical Highlights
+•	Prompt Engineering: Utilizing few-shot prompting to teach the LLM how to translate natural language into "diffusion-speak."
+•	Multi-Modal Orchestration: Managing the data flow between Vision models (for image understanding) and Text models (for prompt expansion).
+•	Customizable Priors: The system is designed to avoid "image retrieval" (copying the training data) by forcing the model to re-synthesize details through the synthetic prompt.
